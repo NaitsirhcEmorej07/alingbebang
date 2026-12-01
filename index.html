@@ -1457,8 +1457,10 @@
                 <span class="text-[10px] text-slate-400 font-semibold">/pcs</span>
               </div>
 
-              <!-- Button or Stepper -->
-              ${isOutOfStock ? `
+              <!-- Button or Stepper (Hidden for Admin) -->
+              ${isAdmin ? (isOutOfStock ? `
+                <span class="text-[10px] font-bold text-red-500 px-2 py-0.5 bg-red-50 rounded-lg">Out of Stock</span>
+              ` : '') : (isOutOfStock ? `
                 <span class="text-[11px] font-bold text-slate-400 px-2 py-1 bg-slate-100 rounded-lg">Sold</span>
               ` : (qtyInCart === 0 ? `
                 <button 
@@ -1480,7 +1482,7 @@
                     <i class="fa-solid fa-plus text-[10px]"></i>
                   </button>
                 </div>
-              `)}
+              `))}
             </div>
 
             <!-- Admin Action Bar (Only for Admin: Aling Bebang) -->
@@ -1506,6 +1508,7 @@
 
     // Add to Cart
     function addToCart(id) {
+      if (currentUser && currentUser.role === 'admin') return;
       const item = inventory.find(i => i.id === id);
       if (!item) return;
 
