@@ -686,15 +686,15 @@
   <!-- User Debt Detail Modal (Triggered when user is clicked) -->
   <div id="userDebtDetailModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-[420px] w-full p-5 shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
-        <div class="flex items-center space-x-2">
-          <span class="text-xl">💳</span>
-          <div>
-            <h3 class="font-black text-sm text-slate-800" id="userDebtCustomerName">Customer Utang</h3>
-            <p class="text-[10px] text-slate-400" id="userDebtUsername">@username</p>
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 mb-3">
+        <div class="flex items-center space-x-2 min-w-0 flex-1">
+          <span class="text-xl shrink-0">💳</span>
+          <div class="min-w-0 flex-1">
+            <h3 class="font-black text-sm text-slate-800 truncate" id="userDebtCustomerName">Customer Utang</h3>
+            <p class="text-[10px] text-slate-400 truncate" id="userDebtUsername">@username</p>
           </div>
         </div>
-        <button onclick="closeUserDebtModal()" class="text-slate-400 hover:text-slate-600 p-1">
+        <button onclick="closeUserDebtModal()" class="text-slate-400 hover:text-slate-600 p-1 shrink-0">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -2172,28 +2172,28 @@
           const escapedUser = u.username.replace(/'/g, "\\'");
 
           return `
-            <div onclick="openUserDebtModal(${u.id}, '${escapedName}', '${escapedUser}')" class="bg-slate-50 hover:bg-orange-50/60 active:scale-98 p-3 rounded-2xl border border-slate-200/80 cursor-pointer transition flex items-center justify-between shadow-sm">
-              <div class="flex items-center space-x-2.5">
+            <div onclick="openUserDebtModal(${u.id}, '${escapedName}', '${escapedUser}')" class="bg-slate-50 hover:bg-orange-50/60 active:scale-98 p-3 rounded-2xl border border-slate-200/80 cursor-pointer transition flex items-center justify-between gap-2.5 shadow-sm">
+              <div class="flex items-center space-x-2.5 min-w-0 flex-1">
                 <div class="w-9 h-9 rounded-xl ${hasDebt ? 'bg-red-100 text-red-600' : 'bg-slate-200 text-slate-600'} flex items-center justify-center font-bold text-xs shrink-0">
                   <i class="fa-solid fa-user"></i>
                 </div>
-                <div>
-                  <h4 class="font-bold text-xs text-slate-800 leading-tight">${u.full_name || u.username}</h4>
-                  <div class="text-[10px] text-slate-400">@${u.username} • ${u.total_orders || 0} orders</div>
+                <div class="min-w-0 flex-1">
+                  <h4 class="font-bold text-xs text-slate-800 leading-tight truncate" title="${u.full_name || u.username}">${u.full_name || u.username}</h4>
+                  <div class="text-[10px] text-slate-400 truncate">@${u.username} • ${u.total_orders || 0} orders</div>
                 </div>
               </div>
 
-              <div class="text-right">
+              <div class="text-right shrink-0">
                 ${hasDebt ? `
-                  <span class="bg-red-500 text-white font-extrabold text-[11px] px-2 py-0.5 rounded-full inline-block shadow-sm">
+                  <span class="bg-red-500 text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-full inline-block shadow-sm whitespace-nowrap">
                     ₱${u.total_debt.toFixed(2)} Utang
                   </span>
-                  <div class="text-[9px] text-red-600 font-bold mt-0.5">Click to view utang &rarr;</div>
+                  <div class="text-[9px] text-red-600 font-bold mt-0.5 whitespace-nowrap">Click to view utang &rarr;</div>
                 ` : `
-                  <span class="bg-emerald-100 text-emerald-800 font-bold text-[10px] px-2 py-0.5 rounded-full inline-block">
+                  <span class="bg-emerald-100 text-emerald-800 font-bold text-[10px] px-2.5 py-0.5 rounded-full inline-block whitespace-nowrap">
                     No Utang
                   </span>
-                  <div class="text-[9px] text-slate-400 mt-0.5">Click for details &rarr;</div>
+                  <div class="text-[9px] text-slate-400 mt-0.5 whitespace-nowrap">Click for details &rarr;</div>
                 `}
               </div>
             </div>
