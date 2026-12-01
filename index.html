@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Aling Bebang Online Store</title>
-  <link rel="icon" type="image/jpeg" href="/logo.jpg">
-  <link rel="apple-touch-icon" href="/logo.jpg">
+  <link rel="icon" type="image/jpeg" href="/logo.jpg?v=2">
+  <link rel="apple-touch-icon" href="/logo.jpg?v=2">
   <!-- Tailwind CSS CDN for modern mobile styling -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome for Icons -->
@@ -78,7 +78,7 @@
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center space-x-2.5 min-w-0 flex-1">
           <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden shadow-md border-2 border-yellow-300 shrink-0 p-0.5">
-            <img src="/logo.jpg" alt="Aling Bebang's Sari-Sari Store" class="w-full h-full object-contain">
+            <img src="/logo.jpg?v=2" alt="Aling Bebang's Sari-Sari Store" class="w-full h-full object-contain">
           </div>
           <div class="min-w-0">
             <h1 class="text-[14px] font-black leading-tight tracking-tight flex items-center gap-1.5 whitespace-nowrap">
@@ -103,7 +103,7 @@
       <div class="bg-white rounded-3xl p-5 shadow-xl border border-slate-100 my-auto">
         <div class="text-center mb-5">
           <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center overflow-hidden mx-auto mb-2.5 shadow-md border-2 border-amber-300 p-1">
-            <img src="/logo.jpg" alt="Aling Bebang's Sari-Sari Store" class="w-full h-full object-contain">
+            <img src="/logo.jpg?v=2" alt="Aling Bebang's Sari-Sari Store" class="w-full h-full object-contain">
           </div>
           <h2 class="text-base font-black text-slate-800 tracking-tight" id="authTitle">Sign In to Enter Store</h2>
           <p class="text-xs text-slate-400 mt-0.5">Please sign in or create an account to view and order items.</p>
@@ -273,7 +273,7 @@
         <div class="p-4 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white flex items-center justify-between shadow-sm">
           <div class="flex items-center space-x-2.5 overflow-hidden">
             <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden shadow border-2 border-yellow-300 shrink-0 p-0.5">
-              <img src="/logo.jpg" alt="Aling Bebang's Sari-Sari Store" class="w-full h-full object-contain">
+              <img src="/logo.jpg?v=2" alt="Aling Bebang's Sari-Sari Store" class="w-full h-full object-contain">
             </div>
             <div class="overflow-hidden">
               <div class="text-xs font-black truncate text-white" id="drawerUserName">Aling Bebang</div>
@@ -2264,7 +2264,7 @@
         list.innerHTML = data.orders.map(o => {
           const isUnpaid = o.status === 'unpaid' || o.status === 'confirmed';
           const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-US', {
-            month: 'numeric', day: 'numeric', year: 'numeric',
+            month: 'numeric', day: 'numeric', year: '2-digit',
             hour: 'numeric', minute: '2-digit', hour12: true
           }) : '';
           const itemsSummary = (o.items && o.items.length > 0)
@@ -2272,27 +2272,27 @@
             : 'No items';
 
           return `
-            <div class="bg-white p-2.5 rounded-xl border ${isUnpaid ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm flex items-center justify-between gap-2.5 transition">
+            <div class="bg-white p-2 rounded-xl border ${isUnpaid ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm flex items-center justify-between gap-2 transition">
               <div class="min-w-0 flex-1">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-black text-xs text-orange-600 font-mono tracking-tight">${o.order_no}</span>
-                  <span class="text-[10px] text-slate-400">• ${dateStr}</span>
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="font-black text-[11px] text-orange-600 font-mono tracking-tight whitespace-nowrap shrink-0">${o.order_no}</span>
+                  <span class="text-[9px] text-slate-400 truncate">• ${dateStr}</span>
                 </div>
-                <div class="text-[11px] text-slate-600 font-medium truncate mt-0.5">
+                <div class="text-[10px] text-slate-600 font-medium truncate mt-0.5">
                   ${itemsSummary}
                 </div>
               </div>
 
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex items-center gap-1.5 shrink-0">
                 <div class="text-right">
-                  <div class="font-black text-xs text-slate-900">₱${Number(o.total_amount).toFixed(2)}</div>
-                  <span class="text-[9px] uppercase font-bold px-1.5 py-0.2 rounded-full ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+                  <div class="font-black text-[11px] text-slate-900 whitespace-nowrap leading-tight">₱${Number(o.total_amount).toFixed(2)}</div>
+                  <span class="text-[8px] uppercase font-bold px-1.5 py-0.2 rounded-full inline-block whitespace-nowrap ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
                     ${isUnpaid ? 'Unpaid' : 'Settled'}
                   </span>
                 </div>
                 ${isUnpaid ? `
-                  <button onclick="settleSingleOrder(${o.id}, ${userId})" title="Mark as Paid" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-1.5 rounded-lg text-[10px] active:scale-95 transition shadow-sm flex items-center gap-1">
-                    <i class="fa-solid fa-check"></i>
+                  <button onclick="settleSingleOrder(${o.id}, ${userId})" title="Mark as Paid" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-1 rounded-lg text-[10px] active:scale-95 transition shadow-sm flex items-center gap-1 whitespace-nowrap">
+                    <i class="fa-solid fa-check text-[9px]"></i>
                     <span>Paid</span>
                   </button>
                 ` : ''}
