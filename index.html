@@ -636,7 +636,7 @@
         </button>
       </div>
 
-      <div id="adminLogsList" class="overflow-y-auto space-y-3 flex-1 pr-1 text-xs">
+      <div id="adminLogsList" class="overflow-y-auto space-y-2 flex-1 pr-1 text-xs">
         <div class="text-center py-6 text-slate-400">
           <div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
           <p>Fetching transaction logs from TiDB...</p>
@@ -1073,25 +1073,25 @@
           ? o.items.map(i => `${i.product_name} x${i.quantity}`).join(', ')
           : 'No items';
         const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-US', {
-          month: 'numeric', day: 'numeric', year: 'numeric',
+          month: 'numeric', day: 'numeric', year: '2-digit',
           hour: 'numeric', minute: '2-digit', hour12: true
         }) : '';
 
         return `
-          <div class="bg-white p-2.5 rounded-xl border ${isUnpaid ? 'border-red-200 bg-red-50/20' : 'border-slate-200'} shadow-sm flex items-center justify-between gap-2.5 transition">
+          <div class="bg-white p-2 rounded-xl border ${isUnpaid ? 'border-red-200 bg-red-50/20' : 'border-slate-200'} shadow-sm flex items-center justify-between gap-2 transition">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="font-black text-xs text-orange-600 font-mono tracking-tight">${o.order_no}</span>
-                <span class="text-[10px] text-slate-400">• ${dateStr}</span>
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="font-black text-[11px] text-orange-600 font-mono tracking-tight whitespace-nowrap shrink-0">${o.order_no}</span>
+                <span class="text-[9px] text-slate-400 truncate">• ${dateStr}</span>
               </div>
-              <div class="text-[11px] text-slate-600 font-medium truncate mt-0.5">
+              <div class="text-[10px] text-slate-600 font-medium truncate mt-0.5">
                 ${itemsSummary}
               </div>
             </div>
 
             <div class="text-right shrink-0">
-              <div class="font-black text-xs ${isUnpaid ? 'text-red-600' : 'text-slate-900'}">₱${Number(o.total_amount).toFixed(2)}</div>
-              <span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded-full ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+              <div class="font-black text-xs whitespace-nowrap leading-tight ${isUnpaid ? 'text-red-600' : 'text-slate-900'}">₱${Number(o.total_amount).toFixed(2)}</div>
+              <span class="text-[8px] font-bold uppercase px-1.5 py-0.5 rounded-full inline-block mt-0.5 whitespace-nowrap ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
                 ${isUnpaid ? 'Utang (Unpaid)' : (o.payment_method === 'lista' ? 'Utang (Paid)' : o.payment_method.toUpperCase())}
               </span>
             </div>
@@ -2084,7 +2084,7 @@
 
       list.innerHTML = pageOrders.map(o => {
         const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-US', {
-          month: 'numeric', day: 'numeric', year: 'numeric',
+          month: 'numeric', day: 'numeric', year: '2-digit',
           hour: 'numeric', minute: '2-digit', hour12: true
         }) : '';
         const itemsSummary = (o.items && o.items.length > 0)
@@ -2094,23 +2094,23 @@
         const isUnpaid = o.payment_method === 'lista' && (o.status === 'unpaid' || o.status === 'confirmed');
 
         return `
-          <div class="bg-white hover:bg-slate-50 p-2.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 transition">
+          <div class="bg-white hover:bg-slate-50 p-2 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-2 transition">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="font-black text-xs text-orange-600 font-mono tracking-tight">${o.order_no}</span>
-                <span class="text-[10px] text-slate-400">• ${dateStr}</span>
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="font-black text-[11px] text-orange-600 font-mono tracking-tight whitespace-nowrap shrink-0">${o.order_no}</span>
+                <span class="text-[9px] text-slate-400 truncate">• ${dateStr}</span>
               </div>
-              <div class="text-xs font-bold text-slate-800 truncate mt-0.5">
+              <div class="text-[11px] font-bold text-slate-800 truncate mt-0.5 leading-tight">
                 ${o.customer_name || 'Guest'}
               </div>
-              <div class="text-[10px] text-slate-500 truncate mt-0.5">
+              <div class="text-[10px] text-slate-500 truncate mt-0.5 leading-tight">
                 ${itemsSummary}
               </div>
             </div>
 
             <div class="text-right shrink-0 flex flex-col items-end justify-center">
-              <div class="font-black text-sm text-slate-900">₱${Number(o.total_amount).toFixed(2)}</div>
-              <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full mt-1 ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+              <div class="font-black text-xs text-slate-900 whitespace-nowrap leading-tight">₱${Number(o.total_amount).toFixed(2)}</div>
+              <span class="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded-full mt-1 whitespace-nowrap ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
                 ${isUnpaid ? 'Utang (Unpaid)' : (o.payment_method === 'lista' ? 'Utang (Settled)' : o.payment_method.toUpperCase())}
               </span>
             </div>
