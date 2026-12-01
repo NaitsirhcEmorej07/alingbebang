@@ -72,27 +72,27 @@
   <div class="mobile-frame pb-28">
 
     <!-- Store Header -->
-    <header class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white p-4 shadow-md">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center space-x-3">
-          <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center text-orange-600 shadow-md font-black text-xl border-2 border-yellow-300 shrink-0">
+    <header class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white px-3.5 py-3 shadow-md">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center space-x-2.5 min-w-0 flex-1">
+          <div class="w-9 h-9 bg-white rounded-full flex items-center justify-center text-orange-600 shadow-md font-black text-lg border-2 border-yellow-300 shrink-0">
             👵
           </div>
-          <div>
-            <h1 class="text-lg font-black leading-tight tracking-tight flex items-center gap-1.5">
-              Aling Bebang Online Store
-              <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+          <div class="min-w-0">
+            <h1 class="text-[14px] font-black leading-tight tracking-tight flex items-center gap-1.5 whitespace-nowrap">
+              <span class="truncate">Aling Bebang Online Store</span>
+              <span class="bg-emerald-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> 24/7
               </span>
             </h1>
-            <p class="text-xs text-amber-100 flex items-center gap-1 mt-0.5">
-              <i class="fa-solid fa-location-dot text-[11px]"></i> Building 2, 2nd Floor,  ICTSS
+            <p class="text-[11px] text-amber-100 flex items-center gap-1 mt-0.5 truncate">
+              <i class="fa-solid fa-location-dot text-[10px]"></i> Building 2, 2nd Floor, ICTSS
             </p>
           </div>
         </div>
 
         <!-- Auth Header Button (Shown when logged in) -->
-        <div id="authHeaderAction"></div>
+        <div id="authHeaderAction" class="shrink-0"></div>
       </div>
     </header>
 
@@ -150,7 +150,7 @@
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Full Name</label>
             <div class="relative">
               <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input type="text" id="bodyRegFullName" required placeholder="e.g. Maria Santos" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+              <input type="text" id="bodyRegFullName" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
             </div>
           </div>
 
@@ -158,7 +158,7 @@
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Username</label>
             <div class="relative">
               <i class="fa-solid fa-at absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input type="text" id="bodyRegUsername" required placeholder="e.g. mariasantos" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+              <input type="text" id="bodyRegUsername" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
             </div>
           </div>
 
@@ -166,7 +166,7 @@
             <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password</label>
             <div class="relative">
               <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <input type="password" id="bodyRegPassword" required minlength="4" placeholder="Min. 4 characters" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+              <input type="password" id="bodyRegPassword" required minlength="4" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
             </div>
           </div>
 
