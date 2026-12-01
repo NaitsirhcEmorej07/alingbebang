@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Aling Bebang Online Store</title>
+  <!-- Tailwind CSS CDN for modern mobile styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              yellow: '#FBBF24',
+              orange: '#F97316',
+              red: '#EF4444',
+              green: '#10B981',
+              dark: '#1F2937',
+              cream: '#FFFBEB'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom mobile container feel */
+    body {
+      background-color: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mobile-frame {
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #F8FAFC;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .item-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .item-card:active {
+      transform: scale(0.98);
+    }
+    .badge-pop {
+      animation: pop 0.25s ease-out;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.7); }
+      70% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- Mobile View Container -->
+  <div class="mobile-frame pb-28">
+
+    <!-- Store Header -->
+    <header class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white p-4 shadow-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 bg-white rounded-full flex items-center justify-center text-orange-600 shadow-md font-black text-xl border-2 border-yellow-300 shrink-0">
+            👵
+          </div>
+          <div>
+            <h1 class="text-lg font-black leading-tight tracking-tight flex items-center gap-1.5">
+              Aling Bebang Online Store
+              <span class="bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> 24/7
+              </span>
+            </h1>
+            <p class="text-xs text-amber-100 flex items-center gap-1 mt-0.5">
+              <i class="fa-solid fa-location-dot text-[11px]"></i> Building 2, 2nd Floor,  ICTSS
+            </p>
+          </div>
+        </div>
+
+        <!-- Auth Header Button (Shown when logged in) -->
+        <div id="authHeaderAction"></div>
+      </div>
+    </header>
+
+    <!-- In-Body Sign In & Registration Section (Shown when NOT logged in) -->
+    <div id="inBodyAuthSection" class="p-4 flex-1 flex flex-col justify-center">
+      <div class="bg-white rounded-3xl p-5 shadow-xl border border-slate-100 my-auto">
+        <div class="text-center mb-5">
+          <div class="w-14 h-14 bg-gradient-to-br from-amber-400 via-orange-500 to-red-500 text-white rounded-2xl flex items-center justify-center text-2xl mx-auto mb-2.5 shadow-md">
+            🔐
+          </div>
+          <h2 class="text-base font-black text-slate-800 tracking-tight" id="authTitle">Sign In to Enter Store</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Please sign in or create an account to view and order items.</p>
+        </div>
+
+        <!-- Auth Tabs -->
+        <div class="grid grid-cols-2 bg-slate-100 p-1 rounded-2xl mb-4 text-xs font-bold text-center">
+          <button id="inBodyTabLogin" onclick="switchInBodyAuth('login')" class="py-2.5 rounded-xl transition bg-white text-orange-600 shadow-sm">
+            Sign In
+          </button>
+          <button id="inBodyTabRegister" onclick="switchInBodyAuth('register')" class="py-2.5 rounded-xl transition text-slate-500 hover:text-slate-800">
+            Create Account
+          </button>
+        </div>
+
+        <!-- Alert Notice Box -->
+        <div id="inBodyAuthAlert" class="hidden text-xs p-2.5 rounded-xl mb-3 font-semibold"></div>
+
+        <!-- Sign In Form -->
+        <form id="inBodyLoginForm" onsubmit="handleInBodyLogin(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Username</label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="bodyLoginUsername" required placeholder="Enter your username" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="password" id="bodyLoginPassword" required placeholder="••••••••" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+            </div>
+          </div>
+
+          <button type="submit" id="btnBodyLoginSubmit" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 active:scale-98 text-white font-bold py-3 rounded-xl shadow-md transition text-xs flex items-center justify-center gap-1.5 mt-2">
+            <span>Sign In to Shop</span>
+            <i class="fa-solid fa-arrow-right text-[11px]"></i>
+          </button>
+        </form>
+
+        <!-- Create Account Form -->
+        <form id="inBodyRegisterForm" onsubmit="handleInBodyRegister(event)" class="space-y-3.5 hidden">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Full Name</label>
+            <div class="relative">
+              <i class="fa-solid fa-id-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="bodyRegFullName" required placeholder="e.g. Maria Santos" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Username</label>
+            <div class="relative">
+              <i class="fa-solid fa-at absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="text" id="bodyRegUsername" required placeholder="e.g. mariasantos" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+            <div class="relative">
+              <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+              <input type="password" id="bodyRegPassword" required minlength="4" placeholder="Min. 4 characters" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs pl-9 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-400 font-medium">
+            </div>
+          </div>
+
+          <button type="submit" id="btnBodyRegisterSubmit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-98 text-white font-bold py-3 rounded-xl shadow-md transition text-xs flex items-center justify-center gap-1.5 mt-2">
+            <span>Create Account & Enter Store</span>
+            <i class="fa-solid fa-check text-[11px]"></i>
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Store Content Section (Shown ONLY when logged in) -->
+    <div id="storeContentSection" class="hidden flex-1 flex flex-col">
+
+      <!-- Sticky Search & Category Dropdown Bar -->
+      <div class="bg-white border-b border-slate-200 p-3 sticky top-0 z-20 shadow-sm space-y-2">
+        <!-- Search Input (No placeholder) -->
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input 
+            type="text" 
+            id="searchInput"
+            oninput="handleSearch()"
+            class="w-full bg-slate-50 border border-slate-200 text-slate-800 pl-9 pr-4 py-2 text-xs rounded-xl shadow-inner focus:outline-none focus:ring-2 focus:ring-orange-400 focus:bg-white"
+          />
+        </div>
+
+        <!-- Category Select Dropdown -->
+        <div class="relative flex items-center">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-orange-500 pointer-events-none text-xs">
+            <i class="fa-solid fa-layer-group"></i>
+          </span>
+          <select 
+            id="categorySelect"
+            onchange="selectCategory(this.value)"
+            class="w-full appearance-none bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs rounded-xl pl-9 pr-9 py-2.5 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:bg-white transition cursor-pointer">
+            <!-- Populated by JS -->
+          </select>
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-[10px]">
+            <i class="fa-solid fa-chevron-down"></i>
+          </span>
+        </div>
+      </div>
+
+      <!-- Active Filter Info -->
+      <div class="px-4 pt-3 pb-1 flex items-center justify-between">
+        <h2 id="sectionTitle" class="text-xs font-bold uppercase tracking-wider text-slate-500">All Items</h2>
+        <span id="itemCountNotice" class="text-xs text-slate-400">16 items</span>
+      </div>
+
+      <!-- Items Grid (Mobile 2 Columns) -->
+      <main class="p-3 grid grid-cols-2 gap-3" id="productsGrid">
+        <!-- Injected by JavaScript -->
+      </main>
+    </div>
+
+    <!-- Bottom Cart Bar / Floating Checkout Notice -->
+    <div id="cartBar" class="fixed bottom-0 left-0 right-0 max-w-[440px] mx-auto p-3 z-40 bg-gradient-to-t from-white via-white/95 to-transparent pointer-events-none transition-all duration-300 transform translate-y-24 opacity-0">
+      <div class="bg-slate-900 text-white rounded-2xl p-3.5 shadow-2xl flex items-center justify-between pointer-events-auto border border-slate-700">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="openCartModal()">
+          <div class="relative bg-orange-500 w-11 h-11 rounded-xl flex items-center justify-center text-xl shadow-lg">
+            🛒
+            <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900">
+              0
+            </span>
+          </div>
+          <div>
+            <div class="text-[11px] text-slate-400 uppercase tracking-wider">Total Amount</div>
+            <div class="text-lg font-black text-amber-400 flex items-center">
+              ₱<span id="cartTotalDisplay">0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="openCartModal()" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-95 text-white font-bold px-4 py-2.5 rounded-xl shadow-md text-sm flex items-center gap-1.5 transition">
+          <span>Checkout</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Empty Notice / No results -->
+    <div id="emptySearchNotice" class="hidden flex-col items-center justify-center p-8 text-center text-slate-400">
+      <div class="text-4xl mb-2">📦</div>
+      <p class="font-bold text-slate-600 text-sm">No items found!</p>
+      <p class="text-xs text-slate-400 mt-1">Item may be out of stock or arriving soon.</p>
+    </div>
+
+  </div> <!-- End Mobile Frame -->
+
+  <!-- Burger Menu Drawer Modal (Side Navigation) -->
+  <div id="burgerMenuModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300 flex justify-center">
+    <!-- Click backdrop to close -->
+    <div class="fixed inset-0" onclick="closeBurgerMenu()"></div>
+
+    <!-- Drawer container anchored to max 440px mobile frame -->
+    <div class="relative w-full max-w-[440px] h-full flex justify-end pointer-events-none">
+      <div class="pointer-events-auto w-72 max-w-[82%] h-full bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 z-10" id="burgerMenuDrawer">
+        
+        <!-- Drawer Header -->
+        <div class="p-4 bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 text-white flex items-center justify-between shadow-sm">
+          <div class="flex items-center space-x-2.5 overflow-hidden">
+            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-orange-600 shadow font-black text-lg border-2 border-yellow-300 shrink-0">
+              👵
+            </div>
+            <div class="overflow-hidden">
+              <div class="text-xs font-black truncate text-white" id="drawerUserName">Aling Bebang</div>
+              <div class="text-[10px] text-amber-100 flex items-center gap-1 mt-0.5">
+                <span class="bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full uppercase" id="drawerUserRole">Admin</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="closeBurgerMenu()" title="Close menu" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/30 flex items-center justify-center text-white transition active:scale-90">
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Drawer Content -->
+        <div class="p-4 flex-1 overflow-y-auto space-y-3">
+          
+          <!-- Admin Actions (Shown when role === 'admin') -->
+          <div id="drawerAdminActions" class="space-y-2">
+            <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider px-1">Admin Control</div>
+            
+            <!-- Add Products Button -->
+            <button onclick="closeBurgerMenu(); openAddProductModal();" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 hover:text-emerald-700 font-bold text-xs transition border border-slate-100 hover:border-emerald-200 group text-left shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center text-xs group-hover:scale-105 transition shadow-sm shrink-0">
+                <i class="fa-solid fa-plus"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-800 group-hover:text-emerald-700">Add Products</div>
+                <div class="text-[10px] text-slate-400 font-medium">Add new product</div>
+              </div>
+            </button>
+
+            <!-- View Logs Button -->
+            <button onclick="closeBurgerMenu(); openAdminLogsModal();" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-blue-700 font-bold text-xs transition border border-slate-100 hover:border-blue-200 group text-left shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs group-hover:scale-105 transition shadow-sm shrink-0">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-800 group-hover:text-blue-700">View Logs</div>
+                <div class="text-[10px] text-slate-400 font-medium">Customer transaction history</div>
+              </div>
+            </button>
+
+            <!-- View Users Button -->
+            <button onclick="closeBurgerMenu(); openAdminUsersModal();" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-purple-50 text-slate-800 hover:text-purple-700 font-bold text-xs transition border border-slate-100 hover:border-purple-200 group text-left shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center text-xs group-hover:scale-105 transition shadow-sm shrink-0">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-800 group-hover:text-purple-700">View Users</div>
+                <div class="text-[10px] text-slate-400 font-medium">Customer accounts & utang records</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Customer Actions & Utang Tracker (Shown for Customers) -->
+          <div id="drawerCustomerActions" class="space-y-2.5">
+            <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider px-1">Account & Utang Status</div>
+
+            <!-- Utang Status Card (Click to open modal directly to Unpaid Utang) -->
+            <div onclick="closeBurgerMenu(); openUserHistoryModal('unpaid');" class="p-3 bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl border border-amber-200/80 shadow-sm cursor-pointer hover:border-orange-400 active:scale-95 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-extrabold uppercase text-amber-800 tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-book-bookmark text-orange-500"></i> Utang
+                </span>
+                <span id="drawerDebtBadge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-red-100 text-red-700">₱0.00</span>
+              </div>
+              <div class="text-[10px] text-slate-500 font-medium">Tap to view unpaid utang.</div>
+            </div>
+
+            <!-- My Purchases & Utang History Button -->
+            <button onclick="closeBurgerMenu(); openUserHistoryModal('all');" class="w-full flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 text-slate-800 hover:text-orange-700 font-bold text-xs transition border border-slate-100 hover:border-orange-200 group text-left shadow-sm">
+              <div class="w-8 h-8 rounded-lg bg-orange-500 text-white flex items-center justify-center text-xs group-hover:scale-105 transition shadow-sm shrink-0">
+                <i class="fa-solid fa-receipt"></i>
+              </div>
+              <div>
+                <div class="text-xs font-black text-slate-800 group-hover:text-orange-700">Purchase & Utang History</div>
+                <div class="text-[10px] text-slate-400 font-medium">All orders and utang records</div>
+              </div>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Drawer Footer (Sign Out) -->
+        <div class="p-4 border-t border-slate-100 bg-slate-50">
+          <button onclick="closeBurgerMenu(); logout();" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs transition border border-red-200 active:scale-95 shadow-sm">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart & Checkout Modal Drawer -->
+  <div id="cartModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="fixed inset-x-0 bottom-0 max-w-[440px] mx-auto bg-white rounded-t-3xl max-h-[88vh] flex flex-col shadow-2xl transform translate-y-full transition-transform duration-300" id="cartSheet">
+      
+      <!-- Drawer Header -->
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between relative">
+        <div class="w-12 h-1.5 bg-slate-200 rounded-full absolute top-2 left-1/2 -translate-x-1/2"></div>
+        <div class="pt-2 flex items-center gap-2">
+          <span class="text-xl">🛍️</span>
+          <h3 class="font-bold text-base text-slate-800">My Cart</h3>
+        </div>
+        <button onclick="closeCartModal()" class="pt-2 text-slate-400 hover:text-slate-600 p-1 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Cart Item List -->
+      <div class="p-4 overflow-y-auto flex-1 space-y-3" id="cartItemsList">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Payment / Checkout Details -->
+      <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
+        <!-- Payment Mode Selector -->
+        <div>
+          <label class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block mb-1.5">
+            Payment Method:
+          </label>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="setPaymentMethod('cash')" id="pay-cash" class="pay-btn border-2 border-orange-500 bg-orange-50 text-orange-700 py-2 px-2 rounded-xl text-xs font-bold text-center">
+              💵 Cash on Pickup
+            </button>
+            <button type="button" disabled id="pay-gcash" class="relative border border-slate-200 bg-slate-100 text-slate-400 py-2 px-2 rounded-xl text-xs font-semibold text-center cursor-not-allowed opacity-60 select-none">
+              <span class="absolute -top-2 -right-1 bg-amber-500 text-white text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full tracking-wider shadow-sm">Soon</span>
+              📱 GCash
+            </button>
+            <button type="button" onclick="setPaymentMethod('lista')" id="pay-lista" class="pay-btn border border-slate-200 bg-white text-slate-700 py-2 px-2 rounded-xl text-xs font-semibold text-center">
+              📝 Lista
+            </button>
+          </div>
+        </div>
+
+        <!-- Grand Total Only -->
+        <div class="flex justify-between items-center bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="text-xs font-black uppercase text-slate-500 tracking-wider">Grand Total:</span>
+          <span class="text-xl font-black text-orange-600">₱<span id="drawerTotal">0.00</span></span>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          onclick="submitOrder()" 
+          id="checkoutBtn"
+          class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-3 rounded-2xl shadow-lg active:scale-98 transition flex items-center justify-center gap-2 text-sm">
+          <span>Place Order Now</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Simple Order Confirmation Modal -->
+  <div id="orderConfirmModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[340px] w-full p-5 text-center shadow-2xl relative border border-slate-100">
+      <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-2.5">
+        🛍️
+      </div>
+      <h3 class="text-base font-black text-slate-800">Confirm Order?</h3>
+      <p class="text-xs text-slate-500 mt-1">Please confirm if you want to place this order:</p>
+
+      <div class="bg-slate-50 rounded-2xl p-3 my-3 text-xs space-y-1.5 border border-slate-100 text-left">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-400 font-bold uppercase text-[10px]">Grand Total:</span>
+          <span class="font-black text-orange-600 text-sm" id="confirmOrderTotal">₱0.00</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-400 font-bold uppercase text-[10px]">Payment Method:</span>
+          <span class="font-bold text-slate-700" id="confirmOrderPayment">Cash on Pickup</span>
+        </div>
+        <div class="text-[10px] text-slate-400 pt-1.5 border-t border-slate-200/60 truncate" id="confirmOrderSummary">
+          1 item(s)
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <button type="button" onclick="closeOrderConfirmModal()" class="w-full py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition active:scale-95">
+          Cancel
+        </button>
+        <button type="button" onclick="executeSubmitOrder()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-xs shadow-md transition active:scale-95 flex items-center justify-center gap-1.5">
+          <span>Yes, Confirm</span>
+          <i class="fa-solid fa-check text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success / Receipt Modal -->
+  <div id="receiptModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[380px] w-full p-5 text-center shadow-2xl relative border-4 border-yellow-400">
+      <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl mx-auto mb-3 animate-bounce">
+        ✅
+      </div>
+      <h3 class="text-xl font-black text-slate-800">Order Confirmed!</h3>
+      <p class="text-xs text-slate-500 mt-1">Please present your Order No. to Aling Bebang at <strong>Building 2, 2nd Floor,  ICTSS</strong>:</p>
+      
+      <div class="my-3 py-2 bg-amber-50 rounded-xl border border-dashed border-amber-300 font-mono text-xl font-black text-orange-600 tracking-wider" id="receiptOrderNo">
+        7BX-94A-2KM
+      </div>
+
+      <div class="text-left bg-slate-50 p-3 rounded-xl text-xs space-y-1 mb-4 text-slate-600">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Payment:</span>
+          <span id="receiptPaymentMode" class="font-bold text-slate-700">Cash on Pickup</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Total:</span>
+          <span id="receiptTotalAmount" class="font-bold text-orange-600">₱0.00</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-amber-700 italic mb-4">
+        "Pick up your items at the ICTSS pantry counter."
+      </p>
+
+      <button onclick="closeReceiptModal()" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider hover:bg-slate-800">
+        Shop Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Global Categories Datalist (for typing or selecting category) -->
+  <datalist id="categoriesDatalist"></datalist>
+
+  <!-- Add Product Modal -->
+  <div id="addProductModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[400px] w-full p-5 shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-xl">➕</span>
+          <h3 class="font-black text-sm text-slate-800">Add New Product</h3>
+        </div>
+        <button onclick="closeAddProductModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAddProductSubmit(event)" class="overflow-y-auto space-y-3 flex-1 pr-1">
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Product Name</label>
+          <input type="text" id="addProdName" required placeholder="e.g. Piattos Cheese" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Category (Type or Select)</label>
+          <input type="text" id="addProdCategory" list="categoriesDatalist" required placeholder="e.g. Chips & Snacks, Drinks" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Price (₱)</label>
+            <input type="number" step="0.5" id="addProdPrice" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400 font-bold">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Stock (pcs)</label>
+            <input type="number" id="addProdStock" required min="0" value="20" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400 font-bold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Product Image (Direct to DB)</label>
+          <div class="flex items-center space-x-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+            <div id="addProdImagePreview" class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-300 overflow-hidden shrink-0 shadow-inner">
+              <i class="fa-solid fa-image text-xl"></i>
+            </div>
+            <label class="flex-1 cursor-pointer bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-300 rounded-xl py-2 px-3 text-center transition shadow-sm">
+              <span class="text-xs font-bold text-orange-600 block"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Choose Image</span>
+              <span class="text-[9px] text-slate-400 block mt-0.5">Saves directly to database</span>
+              <input type="file" id="addProdImageFile" accept="image/*" class="hidden" onchange="handleImageFileSelect(event, 'add')">
+            </label>
+          </div>
+          <input type="hidden" id="addProdImageData">
+        </div>
+
+        <button type="submit" id="btnAddProdSubmit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold py-2.5 rounded-xl shadow-md transition text-xs flex items-center justify-center gap-1.5 mt-2">
+          <span>Save Product to TiDB</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div id="editProductModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[400px] w-full p-5 shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-xl">✏️</span>
+          <h3 class="font-black text-sm text-slate-800">Edit Product</h3>
+        </div>
+        <button onclick="closeEditProductModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleEditProductSubmit(event)" class="overflow-y-auto space-y-3 flex-1 pr-1">
+        <input type="hidden" id="editProdId">
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Product Name</label>
+          <input type="text" id="editProdName" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400">
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Category (Type or Select)</label>
+          <input type="text" id="editProdCategory" list="categoriesDatalist" required placeholder="e.g. Chips & Snacks, Drinks" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Price (₱)</label>
+            <input type="number" step="0.5" id="editProdPrice" required class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400 font-bold">
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Stock (pcs)</label>
+            <input type="number" id="editProdStock" required min="0" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-xs px-3 py-2 rounded-xl focus:ring-2 focus:ring-orange-400 font-bold">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Product Image (Direct to DB)</label>
+          <div class="flex items-center space-x-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200">
+            <div id="editProdImagePreview" class="w-14 h-14 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-300 overflow-hidden shrink-0 shadow-inner">
+              <i class="fa-solid fa-image text-xl"></i>
+            </div>
+            <label class="flex-1 cursor-pointer bg-white hover:bg-orange-50 border border-slate-200 hover:border-orange-300 rounded-xl py-2 px-3 text-center transition shadow-sm">
+              <span class="text-xs font-bold text-orange-600 block"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Change Image</span>
+              <span class="text-[9px] text-slate-400 block mt-0.5">Saves directly to database</span>
+              <input type="file" id="editProdImageFile" accept="image/*" class="hidden" onchange="handleImageFileSelect(event, 'edit')">
+            </label>
+          </div>
+          <input type="hidden" id="editProdImageData">
+        </div>
+
+        <button type="submit" id="btnEditProdSubmit" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-2.5 rounded-xl shadow-md transition text-xs flex items-center justify-center gap-1.5 mt-2">
+          <span>Update Product in TiDB</span>
+          <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Logs (Transaction Logs) Modal -->
+  <div id="adminLogsModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[440px] w-full p-5 shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-xl">📜</span>
+          <div>
+            <h3 class="font-black text-sm text-slate-800">Transaction Logs</h3>
+            <p class="text-[10px] text-slate-400">All customer orders live from TiDB</p>
+          </div>
+        </div>
+        <button onclick="closeAdminLogsModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="adminLogsList" class="overflow-y-auto space-y-3 flex-1 pr-1 text-xs">
+        <div class="text-center py-6 text-slate-400">
+          <div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <p>Fetching transaction logs from TiDB...</p>
+        </div>
+      </div>
+
+      <!-- Admin Logs Pagination Bar -->
+      <div id="adminLogsPagination" class="pt-3 border-t border-slate-100 mt-2 flex items-center justify-between text-xs font-bold text-slate-600">
+        <button id="adminLogsPrevBtn" onclick="changeAdminLogsPage(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5 text-slate-700">
+          <i class="fa-solid fa-chevron-left text-[10px]"></i>
+          <span>Prev</span>
+        </button>
+        <span id="adminLogsPageIndicator" class="text-[11px] font-semibold text-slate-500">Page 1 of 1</span>
+        <button id="adminLogsNextBtn" onclick="changeAdminLogsPage(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5 text-slate-700">
+          <span>Next</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Users & Debts Modal -->
+  <div id="adminUsersModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[440px] w-full p-5 shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-xl">👥</span>
+          <div>
+            <h3 class="font-black text-sm text-slate-800">Users & Utang Accounts</h3>
+            <p class="text-[10px] text-slate-400">Click a user to inspect or settle utang</p>
+          </div>
+        </div>
+        <button onclick="closeAdminUsersModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="adminUsersList" class="overflow-y-auto space-y-2 flex-1 pr-1 text-xs">
+        <div class="text-center py-6 text-slate-400">
+          <div class="w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <p>Loading registered customers...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Debt Detail Modal (Triggered when user is clicked) -->
+  <div id="userDebtDetailModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-[420px] w-full p-5 shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+        <div class="flex items-center space-x-2">
+          <span class="text-xl">💳</span>
+          <div>
+            <h3 class="font-black text-sm text-slate-800" id="userDebtCustomerName">Customer Utang</h3>
+            <p class="text-[10px] text-slate-400" id="userDebtUsername">@username</p>
+          </div>
+        </div>
+        <button onclick="closeUserDebtModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Debt Summary Card -->
+      <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-orange-200 p-3 rounded-2xl mb-3 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-orange-600">Total Unpaid Utang</span>
+          <div class="text-xl font-black text-slate-800" id="userDebtTotalAmount">₱0.00</div>
+        </div>
+        <button id="btnSettleAllDebts" onclick="settleAllUserDebts()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold py-2 px-3 rounded-xl shadow transition flex items-center gap-1 hidden">
+          <i class="fa-solid fa-check-double"></i>
+          <span>Settle All</span>
+        </button>
+      </div>
+
+      <!-- Debt Orders List -->
+      <div class="font-bold text-[11px] uppercase tracking-wider text-slate-400 mb-2">Unpaid Utang History</div>
+      <div id="userDebtOrdersList" class="overflow-y-auto space-y-2 flex-1 pr-1 text-xs">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Purchase History & Utang Modal -->
+  <div id="userHistoryModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl max-w-[440px] w-full p-5 shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center text-lg shrink-0">
+            🧾
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-slate-800">Purchase & Utang History</h3>
+            <p class="text-[11px] text-slate-400" id="userHistorySubtitle">Your order records and unpaid utang</p>
+          </div>
+        </div>
+        <button onclick="closeUserHistoryModal()" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <!-- Summary Stats Banner -->
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <!-- Total Unpaid Debt -->
+        <div class="bg-gradient-to-br from-red-50 to-orange-50 p-2.5 rounded-2xl border border-red-200/70 text-center">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-red-700 mb-0.5">Current Unpaid Utang</div>
+          <div class="text-base font-black text-red-600" id="userHistoryDebtDisplay">₱0.00</div>
+          <div class="text-[9px] text-red-500 font-semibold" id="userHistoryDebtStatus">Unpaid utang balance</div>
+        </div>
+
+        <!-- Total Orders / Purchases -->
+        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-2.5 rounded-2xl border border-emerald-200/70 text-center">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 mb-0.5">Total Purchases</div>
+          <div class="text-base font-black text-emerald-700" id="userHistorySpentDisplay">₱0.00</div>
+          <div class="text-[9px] text-emerald-600 font-semibold" id="userHistoryOrdersCount">0 orders</div>
+        </div>
+      </div>
+
+      <!-- Segmented Filter Tabs -->
+      <div class="flex p-1 bg-slate-100 rounded-xl mb-3 text-xs font-bold">
+        <button id="historyTabAll" onclick="filterUserHistory('all')" class="flex-1 py-1.5 rounded-lg bg-white text-orange-600 shadow-sm font-black transition">
+          All Orders
+        </button>
+        <button id="historyTabUnpaid" onclick="filterUserHistory('unpaid')" class="flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
+          Utang
+        </button>
+        <button id="historyTabPaid" onclick="filterUserHistory('paid')" class="flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
+          Paid
+        </button>
+      </div>
+
+      <!-- Order List Container -->
+      <div id="userHistoryList" class="overflow-y-auto space-y-2.5 flex-1 pr-1 text-xs">
+        <!-- Populated via JavaScript -->
+      </div>
+
+      <!-- Customer History Pagination Bar -->
+      <div id="userHistoryPagination" class="pt-2.5 border-t border-slate-100 mt-2 flex items-center justify-between text-xs font-bold text-slate-600">
+        <button id="userHistoryPrevBtn" onclick="changeUserHistoryPage(-1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5 text-slate-700">
+          <i class="fa-solid fa-chevron-left text-[10px]"></i>
+          <span>Prev</span>
+        </button>
+        <span id="userHistoryPageIndicator" class="text-[11px] font-semibold text-slate-500">Page 1 of 1</span>
+        <button id="userHistoryNextBtn" onclick="changeUserHistoryPage(1)" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5 text-slate-700">
+          <span>Next</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </button>
+      </div>
+
+      <!-- Footer / Note -->
+      <div class="pt-2 text-[10px] text-slate-400 text-center flex items-center justify-center gap-1">
+        <i class="fa-solid fa-circle-info text-amber-500"></i>
+        <span>You can settle your unpaid utang directly with Aling Bebang at 2nd Floor ICTSS.</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    const API_BASE = window.location.protocol.startsWith('http')
+      ? ''
+      : 'http://localhost:3000';
+
+    let inventory = [];
+    let categories = [
+      { id: "all", slug: "all", name: "All Items", icon: "🏪", item_count: 0 }
+    ];
+
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cart = {}; // { itemId: quantity }
+    let paymentMethod = "cash"; // 'cash', 'gcash', 'lista'
+    let isSubmitting = false;
+
+    // Current Auth User
+    let currentUser = null;
+
+    // Init
+    window.addEventListener("DOMContentLoaded", async () => {
+      await initAuthState();
+    });
+
+    // Initialize Auth State from localStorage
+    async function initAuthState() {
+      const storedUser = localStorage.getItem('bebang_user');
+      if (storedUser) {
+        try {
+          currentUser = JSON.parse(storedUser);
+        } catch (e) {
+          currentUser = null;
+        }
+      }
+
+      renderAuthUI();
+      renderCartCustomerSection();
+
+      const inBodyAuth = document.getElementById("inBodyAuthSection");
+      const storeContent = document.getElementById("storeContentSection");
+      const cartBar = document.getElementById("cartBar");
+
+      if (currentUser) {
+        inBodyAuth.classList.add("hidden");
+        storeContent.classList.remove("hidden");
+
+        await fetchCategories();
+        await fetchProducts();
+      } else {
+        inBodyAuth.classList.remove("hidden");
+        storeContent.classList.add("hidden");
+        if (cartBar) {
+          cartBar.classList.add("translate-y-24", "opacity-0");
+        }
+      }
+    }
+
+    // Render Auth UI in Header
+    function renderAuthUI() {
+      const container = document.getElementById("authHeaderAction");
+
+      if (currentUser) {
+        container.innerHTML = `
+          <button onclick="openBurgerMenu()" id="burgerMenuBtn" title="Menu" class="w-10 h-10 bg-white/20 hover:bg-white/30 text-white rounded-xl border border-white/30 transition active:scale-95 shadow-sm flex items-center justify-center">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        `;
+      } else {
+        container.innerHTML = '';
+      }
+    }
+
+    // Burger Menu Drawer Controls
+    function openBurgerMenu() {
+      const modal = document.getElementById("burgerMenuModal");
+      const drawer = document.getElementById("burgerMenuDrawer");
+      if (!modal || !drawer) return;
+
+      if (currentUser) {
+        const nameEl = document.getElementById("drawerUserName");
+        if (nameEl) nameEl.textContent = currentUser.full_name || currentUser.username;
+        const roleEl = document.getElementById("drawerUserRole");
+        if (roleEl) roleEl.textContent = currentUser.role === 'admin' ? 'Admin' : 'Customer';
+        
+        const adminActions = document.getElementById("drawerAdminActions");
+        const customerActions = document.getElementById("drawerCustomerActions");
+        if (currentUser.role === 'admin') {
+          adminActions?.classList.remove("hidden");
+          customerActions?.classList.add("hidden");
+        } else {
+          adminActions?.classList.add("hidden");
+          customerActions?.classList.remove("hidden");
+          fetchUserDebtSummary(currentUser.id);
+        }
+      }
+
+      modal.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0");
+        modal.classList.add("opacity-100");
+        drawer.classList.remove("translate-x-full");
+        drawer.classList.add("translate-x-0");
+      });
+    }
+
+    function closeBurgerMenu() {
+      const modal = document.getElementById("burgerMenuModal");
+      const drawer = document.getElementById("burgerMenuDrawer");
+      if (!modal || !drawer) return;
+
+      modal.classList.remove("opacity-100");
+      modal.classList.add("opacity-0");
+      drawer.classList.remove("translate-x-0");
+      drawer.classList.add("translate-x-full");
+
+      setTimeout(() => {
+        modal.classList.add("hidden");
+      }, 300);
+    }
+
+    // Quick Debt Summary for Drawer Badge
+    async function fetchUserDebtSummary(userId) {
+      const badge = document.getElementById("drawerDebtBadge");
+      if (!badge) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/user/${userId}/history`);
+        const data = await res.json();
+        if (data.success && data.summary) {
+          const debt = data.summary.total_unpaid_debt || 0;
+          if (debt > 0) {
+            badge.textContent = `₱${debt.toFixed(2)}`;
+            badge.className = "text-[11px] font-black px-2 py-0.5 rounded-full bg-red-100 text-red-700 animate-pulse";
+          } else {
+            badge.textContent = "No Utang (₱0.00)";
+            badge.className = "text-[11px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700";
+          }
+        }
+      } catch (err) {
+        console.error("Error fetching debt badge:", err);
+      }
+    }
+
+    // --- CUSTOMER PURCHASE HISTORY & UTANG MODAL ---
+    let customerOrdersCache = [];
+    let activeCustomerHistoryFilter = 'all';
+    let customerHistoryCurrentPage = 1;
+    const CUSTOMER_HISTORY_PER_PAGE = 10;
+
+    async function openUserHistoryModal(filter = 'all') {
+      const modal = document.getElementById("userHistoryModal");
+      const list = document.getElementById("userHistoryList");
+      const pagination = document.getElementById("userHistoryPagination");
+      if (!modal || !list) return;
+
+      modal.classList.remove("hidden");
+      if (pagination) pagination.classList.add("hidden");
+      activeCustomerHistoryFilter = filter;
+      customerHistoryCurrentPage = 1;
+      updateHistoryTabUI(filter);
+
+      list.innerHTML = `
+        <div class="text-center py-8 text-slate-400">
+          <div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <p>Fetching your order records and utang...</p>
+        </div>
+      `;
+
+      if (!currentUser) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/user/${currentUser.id}/history`);
+        const data = await res.json();
+
+        if (!data.success) {
+          list.innerHTML = `<div class="p-3 text-red-600 font-bold text-center">Error: ${data.error}</div>`;
+          return;
+        }
+
+        customerOrdersCache = data.orders || [];
+
+        // Update Summary Stats
+        const debtDisplay = document.getElementById("userHistoryDebtDisplay");
+        const spentDisplay = document.getElementById("userHistorySpentDisplay");
+        const ordersCount = document.getElementById("userHistoryOrdersCount");
+        const debtStatus = document.getElementById("userHistoryDebtStatus");
+
+        if (debtDisplay) debtDisplay.textContent = `₱${(data.summary?.total_unpaid_debt || 0).toFixed(2)}`;
+        if (spentDisplay) spentDisplay.textContent = `₱${(data.summary?.total_spent || 0).toFixed(2)}`;
+        if (ordersCount) ordersCount.textContent = `${data.summary?.orders_count || 0} orders`;
+
+        if (debtStatus) {
+          if ((data.summary?.total_unpaid_debt || 0) > 0) {
+            debtStatus.textContent = "⚠️ Please settle with Aling Bebang";
+            debtStatus.className = "text-[9px] text-red-600 font-bold";
+          } else {
+            debtStatus.textContent = "✨ All settled / Zero balance";
+            debtStatus.className = "text-[9px] text-emerald-600 font-bold";
+          }
+        }
+
+        renderUserHistoryCards(activeCustomerHistoryFilter);
+      } catch (err) {
+        console.error("Error loading history:", err);
+        list.innerHTML = `<div class="p-3 text-red-500 text-center font-bold">Failed to load purchase history.</div>`;
+        if (pagination) pagination.classList.add("hidden");
+      }
+    }
+
+    function closeUserHistoryModal() {
+      const modal = document.getElementById("userHistoryModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function filterUserHistory(filter) {
+      activeCustomerHistoryFilter = filter;
+      customerHistoryCurrentPage = 1;
+      updateHistoryTabUI(filter);
+      renderUserHistoryCards(filter);
+    }
+
+    function updateHistoryTabUI(filter) {
+      const tabs = ['all', 'unpaid', 'paid'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`historyTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (!btn) return;
+        if (t === filter) {
+          btn.className = "flex-1 py-1.5 rounded-lg bg-white text-orange-600 shadow-sm font-black transition";
+        } else {
+          btn.className = "flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 font-bold transition";
+        }
+      });
+    }
+
+    function renderUserHistoryCards(filter) {
+      const list = document.getElementById("userHistoryList");
+      const pagination = document.getElementById("userHistoryPagination");
+      const prevBtn = document.getElementById("userHistoryPrevBtn");
+      const nextBtn = document.getElementById("userHistoryNextBtn");
+      const indicator = document.getElementById("userHistoryPageIndicator");
+      if (!list) return;
+
+      let filtered = customerOrdersCache;
+      if (filter === 'unpaid') {
+        filtered = customerOrdersCache.filter(o => o.payment_method === 'lista' && (o.status === 'unpaid' || o.status === 'confirmed'));
+      } else if (filter === 'paid') {
+        filtered = customerOrdersCache.filter(o => o.status === 'paid');
+      }
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            <div class="text-3xl mb-1">📦</div>
+            <p class="font-bold text-slate-600">No records found.</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              ${filter === 'unpaid' ? 'You have no unpaid utang!' : 'No orders in this category.'}
+            </p>
+          </div>
+        `;
+        if (pagination) pagination.classList.add("hidden");
+        return;
+      }
+
+      const totalItems = filtered.length;
+      const totalPages = Math.ceil(totalItems / CUSTOMER_HISTORY_PER_PAGE) || 1;
+      if (customerHistoryCurrentPage > totalPages) customerHistoryCurrentPage = totalPages;
+      if (customerHistoryCurrentPage < 1) customerHistoryCurrentPage = 1;
+
+      const start = (customerHistoryCurrentPage - 1) * CUSTOMER_HISTORY_PER_PAGE;
+      const pageOrders = filtered.slice(start, start + CUSTOMER_HISTORY_PER_PAGE);
+
+      list.innerHTML = pageOrders.map(o => {
+        const isUnpaid = o.payment_method === 'lista' && (o.status === 'unpaid' || o.status === 'confirmed');
+        const itemsSummary = (o.items && o.items.length > 0)
+          ? o.items.map(i => `${i.product_name} x${i.quantity}`).join(', ')
+          : 'No items';
+        const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-US', {
+          month: 'numeric', day: 'numeric', year: 'numeric',
+          hour: 'numeric', minute: '2-digit', hour12: true
+        }) : '';
+
+        return `
+          <div class="bg-white p-2.5 rounded-xl border ${isUnpaid ? 'border-red-200 bg-red-50/20' : 'border-slate-200'} shadow-sm flex items-center justify-between gap-2.5 transition">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-black text-xs text-orange-600 font-mono tracking-tight">${o.order_no}</span>
+                <span class="text-[10px] text-slate-400">• ${dateStr}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 font-medium truncate mt-0.5">
+                ${itemsSummary}
+              </div>
+            </div>
+
+            <div class="text-right shrink-0">
+              <div class="font-black text-xs ${isUnpaid ? 'text-red-600' : 'text-slate-900'}">₱${Number(o.total_amount).toFixed(2)}</div>
+              <span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded-full ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+                ${isUnpaid ? 'Utang (Unpaid)' : (o.payment_method === 'lista' ? 'Utang (Paid)' : o.payment_method.toUpperCase())}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (pagination) {
+        pagination.classList.remove("hidden");
+        if (indicator) indicator.textContent = `Page ${customerHistoryCurrentPage} of ${totalPages} (${totalItems} total)`;
+        if (prevBtn) prevBtn.disabled = customerHistoryCurrentPage <= 1;
+        if (nextBtn) nextBtn.disabled = customerHistoryCurrentPage >= totalPages;
+      }
+    }
+
+    function changeUserHistoryPage(delta) {
+      let filtered = customerOrdersCache;
+      if (activeCustomerHistoryFilter === 'unpaid') {
+        filtered = customerOrdersCache.filter(o => o.payment_method === 'lista' && (o.status === 'unpaid' || o.status === 'confirmed'));
+      } else if (activeCustomerHistoryFilter === 'paid') {
+        filtered = customerOrdersCache.filter(o => o.status === 'paid');
+      }
+      const totalPages = Math.ceil(filtered.length / CUSTOMER_HISTORY_PER_PAGE) || 1;
+      const targetPage = customerHistoryCurrentPage + delta;
+      if (targetPage >= 1 && targetPage <= totalPages) {
+        customerHistoryCurrentPage = targetPage;
+        renderUserHistoryCards(activeCustomerHistoryFilter);
+        const list = document.getElementById("userHistoryList");
+        if (list) list.scrollTop = 0;
+      }
+    }
+
+    // Render Customer section inside cart
+    function renderCartCustomerSection() {
+      const sec = document.getElementById("cartCustomerSection");
+      if (!sec) return;
+
+      if (currentUser) {
+        sec.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500 font-bold uppercase text-[10px]">Customer:</span>
+            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded-full">Logged In</span>
+          </div>
+          <div class="font-bold text-slate-800 text-xs">${currentUser.full_name}</div>
+        `;
+      } else {
+        sec.innerHTML = `
+          <div class="text-slate-500 font-bold uppercase text-[10px] mb-1">Customer:</div>
+          <div class="text-xs text-orange-600 font-semibold">Please sign in to order.</div>
+        `;
+      }
+    }
+
+    // Switch between Sign In / Sign Up tabs in Body
+    function switchInBodyAuth(tab) {
+      const btnLogin = document.getElementById("inBodyTabLogin");
+      const btnReg = document.getElementById("inBodyTabRegister");
+      const formLogin = document.getElementById("inBodyLoginForm");
+      const formReg = document.getElementById("inBodyRegisterForm");
+      hideInBodyAlert();
+
+      if (tab === 'login') {
+        btnLogin.className = "py-2.5 rounded-xl transition bg-white text-orange-600 shadow-sm";
+        btnReg.className = "py-2.5 rounded-xl transition text-slate-500 hover:text-slate-800";
+        formLogin.classList.remove("hidden");
+        formReg.classList.add("hidden");
+        document.getElementById("authTitle").textContent = "Sign In to Enter Store";
+      } else {
+        btnReg.className = "py-2.5 rounded-xl transition bg-white text-emerald-600 shadow-sm";
+        btnLogin.className = "py-2.5 rounded-xl transition text-slate-500 hover:text-slate-800";
+        formReg.classList.remove("hidden");
+        formLogin.classList.add("hidden");
+        document.getElementById("authTitle").textContent = "Create Customer Account";
+      }
+    }
+
+    // In-Body Alert
+    function showInBodyAlert(msg, isError = true) {
+      const box = document.getElementById("inBodyAuthAlert");
+      box.textContent = msg;
+      box.className = isError 
+        ? "text-xs p-2.5 rounded-xl mb-3 font-semibold bg-red-50 text-red-700 border border-red-200"
+        : "text-xs p-2.5 rounded-xl mb-3 font-semibold bg-green-50 text-green-700 border border-green-200";
+      box.classList.remove("hidden");
+    }
+
+    function hideInBodyAlert() {
+      document.getElementById("inBodyAuthAlert").classList.add("hidden");
+    }
+
+    // In-Body Login Handler
+    async function handleInBodyLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById("bodyLoginUsername").value.trim();
+      const password = document.getElementById("bodyLoginPassword").value.trim();
+      const btn = document.getElementById("btnBodyLoginSubmit");
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Verifying credentials...</span> <i class="fa-solid fa-spinner animate-spin text-xs"></i>`;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          showInBodyAlert(data.error || 'Invalid username or password.');
+          return;
+        }
+
+        localStorage.setItem('bebang_token', data.token);
+        localStorage.setItem('bebang_user', JSON.stringify(data.user));
+        currentUser = data.user;
+
+        showInBodyAlert(`Welcome, ${data.user.full_name}! Opening store...`, false);
+        setTimeout(async () => {
+          await initAuthState();
+        }, 500);
+      } catch (err) {
+        console.error('Login error:', err);
+        showInBodyAlert('Network error connecting to TiDB database.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Sign In to Shop</span> <i class="fa-solid fa-arrow-right text-[11px]"></i>`;
+      }
+    }
+
+    // In-Body Registration Handler
+    async function handleInBodyRegister(e) {
+      e.preventDefault();
+      const fullName = document.getElementById("bodyRegFullName").value.trim();
+      const username = document.getElementById("bodyRegUsername").value.trim();
+      const password = document.getElementById("bodyRegPassword").value;
+      const btn = document.getElementById("btnBodyRegisterSubmit");
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Creating account...</span> <i class="fa-solid fa-spinner animate-spin text-xs"></i>`;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username,
+            password,
+            full_name: fullName,
+            role: 'customer'
+          })
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          showInBodyAlert(data.error || 'Registration failed.');
+          return;
+        }
+
+        localStorage.setItem('bebang_token', data.token);
+        localStorage.setItem('bebang_user', JSON.stringify(data.user));
+        currentUser = data.user;
+
+        showInBodyAlert('Account created! Entering store...', false);
+        setTimeout(async () => {
+          await initAuthState();
+        }, 600);
+      } catch (err) {
+        console.error('Registration error:', err);
+        showInBodyAlert('Network error during registration.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Create Account & Enter Store</span> <i class="fa-solid fa-check text-[11px]"></i>`;
+      }
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem('bebang_token');
+      localStorage.removeItem('bebang_user');
+      currentUser = null;
+      cart = {};
+      initAuthState();
+    }
+
+    // Fetch categories with live counts from TiDB
+    async function fetchCategories() {
+      try {
+        const res = await fetch(`${API_BASE}/api/categories`);
+        const data = await res.json();
+        if (data.success && data.categories) {
+          categories = [
+            { id: "all", slug: "all", name: "All Items", icon: "🏪", item_count: data.total_items },
+            ...data.categories.map(c => ({
+              id: c.slug,
+              slug: c.slug,
+              name: c.name,
+              icon: c.icon,
+              item_count: c.item_count
+            }))
+          ];
+          renderCategories();
+        }
+      } catch (err) {
+        console.warn('API error fetching categories:', err);
+      }
+    }
+
+    // Fetch products dynamically from TiDB
+    async function fetchProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyNotice = document.getElementById("emptySearchNotice");
+      emptyNotice.classList.add("hidden");
+      emptyNotice.classList.remove("flex");
+
+      try {
+        let url = `${API_BASE}/api/products`;
+        const params = new URLSearchParams();
+        if (activeCategory && activeCategory !== 'all') {
+          params.append('category', activeCategory);
+        }
+        if (searchQuery) {
+          params.append('search', searchQuery);
+        }
+        if (params.toString()) {
+          url += `?${params.toString()}`;
+        }
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (data.success) {
+          inventory = data.products.map(p => ({
+            id: p.id,
+            name: p.name,
+            category: p.category_slug,
+            price: Number(p.price),
+            unit: p.unit || 'pcs',
+            emoji: p.emoji || '📦',
+            image: p.image || null,
+            stock: Number(p.stock),
+            tag: p.tag || '',
+            desc: p.description || ''
+          }));
+          renderProducts();
+        }
+      } catch (err) {
+        console.error('Error fetching products:', err);
+        grid.innerHTML = `
+          <div class="col-span-2 py-8 text-center text-red-500 text-xs">
+            <p class="font-bold">Cannot connect to TiDB backend!</p>
+            <p class="text-[11px] text-slate-400 mt-1">Make sure the backend is running at http://localhost:3000</p>
+          </div>
+        `;
+      }
+    }
+
+    // Render Categories in Select Dropdown & Datalist
+    function renderCategories() {
+      const select = document.getElementById("categorySelect");
+      if (select) {
+        select.innerHTML = categories.map(cat => {
+          const isSelected = cat.slug === activeCategory ? "selected" : "";
+          return `<option value="${cat.slug}" ${isSelected}>${cat.icon} ${cat.name} (${cat.item_count ?? 0})</option>`;
+        }).join("");
+      }
+
+      const datalist = document.getElementById("categoriesDatalist");
+      if (datalist) {
+        datalist.innerHTML = categories
+          .filter(c => c.slug !== 'all')
+          .map(cat => `<option value="${cat.name}"></option>`)
+          .join("");
+      }
+    }
+
+    // Select Category
+    function selectCategory(catId) {
+      activeCategory = catId;
+      const select = document.getElementById("categorySelect");
+      if (select && select.value !== catId) {
+        select.value = catId;
+      }
+      fetchProducts();
+    }
+
+    // Search Handler (with debounce)
+    let searchTimer = null;
+    function handleSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQuery = document.getElementById("searchInput").value.trim();
+        fetchProducts();
+      }, 300);
+    }
+
+    // Render Products Grid
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const emptyNotice = document.getElementById("emptySearchNotice");
+
+      // Update counter
+      document.getElementById("itemCountNotice").textContent = `${inventory.length} items`;
+      const catObj = categories.find(c => c.slug === activeCategory);
+      document.getElementById("sectionTitle").textContent = searchQuery 
+        ? `Search results for "${searchQuery}"` 
+        : `${catObj ? catObj.name : 'All Items'}`;
+
+      if (inventory.length === 0) {
+        grid.innerHTML = "";
+        emptyNotice.classList.remove("hidden");
+        emptyNotice.classList.add("flex");
+        return;
+      } else {
+        emptyNotice.classList.add("hidden");
+        emptyNotice.classList.remove("flex");
+      }
+
+      const isAdmin = currentUser && currentUser.role === 'admin';
+
+      grid.innerHTML = inventory.map(item => {
+        const qtyInCart = cart[item.id] || 0;
+        const isOutOfStock = item.stock <= 0;
+        const escapedName = item.name.replace(/'/g, "\\'");
+
+        return `
+          <div class="item-card bg-white rounded-2xl p-3 border border-slate-100 shadow-sm flex flex-col justify-between relative overflow-hidden ${isOutOfStock ? 'opacity-60' : ''}">
+            <!-- Stock / Out of Stock Status -->
+            <div class="flex items-center justify-between mb-1.5 min-h-[18px]">
+              ${isOutOfStock ? `
+                <span class="text-[10px] font-bold bg-red-100 text-red-700 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                  Out of Stock
+                </span>
+              ` : `<span></span>`}
+              <span class="text-[10px] text-slate-400 font-medium">Stock: ${item.stock}</span>
+            </div>
+
+            <!-- Product Image / Avatar -->
+            <div class="h-24 bg-gradient-to-b from-slate-50 to-amber-50/40 rounded-xl flex items-center justify-center p-2 mb-2 relative overflow-hidden">
+              ${item.image ? `
+                <img src="${item.image}" alt="${item.name}" class="max-h-full max-w-full object-contain drop-shadow-sm rounded-lg" />
+              ` : (item.emoji && item.emoji !== '📦' ? `
+                <span class="text-4xl">${item.emoji}</span>
+              ` : `
+                <div class="text-3xl text-slate-300 flex items-center justify-center"><i class="fa-solid fa-box-open"></i></div>
+              `)}
+              ${qtyInCart > 0 ? `
+                <span class="badge-pop absolute top-1 right-1 bg-red-600 text-white font-extrabold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow">
+                  ${qtyInCart}
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Title -->
+            <div class="flex-1">
+              <h3 class="font-bold text-xs leading-tight text-slate-800 line-clamp-2">${item.name}</h3>
+            </div>
+
+            <!-- Price & Add/Qty Actions -->
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+              <div class="flex items-baseline space-x-1">
+                <span class="text-sm font-extrabold text-orange-600">₱${item.price.toFixed(2)}</span>
+                <span class="text-[10px] text-slate-400 font-semibold">/pcs</span>
+              </div>
+
+              <!-- Button or Stepper -->
+              ${isOutOfStock ? `
+                <span class="text-[11px] font-bold text-slate-400 px-2 py-1 bg-slate-100 rounded-lg">Sold</span>
+              ` : (qtyInCart === 0 ? `
+                <button 
+                  onclick="addToCart(${item.id})"
+                  class="bg-orange-500 hover:bg-orange-600 active:scale-95 text-white w-8 h-8 rounded-xl flex items-center justify-center shadow-md font-bold transition">
+                  <i class="fa-solid fa-plus text-xs"></i>
+                </button>
+              ` : `
+                <div class="flex items-center bg-orange-50 rounded-xl border border-orange-200 overflow-hidden">
+                  <button 
+                    onclick="removeFromCart(${item.id})"
+                    class="w-7 h-7 flex items-center justify-center text-orange-700 hover:bg-orange-200 active:scale-90 font-bold transition">
+                    <i class="fa-solid fa-minus text-[10px]"></i>
+                  </button>
+                  <span class="w-6 text-center text-xs font-bold text-orange-800">${qtyInCart}</span>
+                  <button 
+                    onclick="addToCart(${item.id})"
+                    class="w-7 h-7 flex items-center justify-center text-orange-700 hover:bg-orange-200 active:scale-90 font-bold transition">
+                    <i class="fa-solid fa-plus text-[10px]"></i>
+                  </button>
+                </div>
+              `)}
+            </div>
+
+            <!-- Admin Action Bar (Only for Admin: Aling Bebang) -->
+            ${isAdmin ? `
+              <div class="mt-2 pt-2 border-t border-dashed border-amber-200 flex items-center justify-end bg-amber-50/60 -mx-3 -mb-3 px-3 py-1.5 rounded-b-2xl">
+                <!-- Edit & Delete Buttons -->
+                <div class="flex items-center space-x-1.5">
+                  <button onclick="openEditProductModal(${item.id})" class="px-2 py-1 bg-amber-100 text-amber-800 hover:bg-amber-200 rounded-lg flex items-center gap-1 text-[10px] font-bold transition shadow-sm" title="Edit Product">
+                    <i class="fa-solid fa-pen-to-square text-[10px]"></i>
+                    <span>Edit</span>
+                  </button>
+                  <button onclick="deleteProduct(${item.id}, '${escapedName}')" class="px-2 py-1 bg-red-100 text-red-700 hover:bg-red-200 rounded-lg flex items-center gap-1 text-[10px] font-bold transition shadow-sm" title="Delete Product">
+                    <i class="fa-solid fa-trash-can text-[10px]"></i>
+                    <span>Delete</span>
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Add to Cart
+    function addToCart(id) {
+      const item = inventory.find(i => i.id === id);
+      if (!item) return;
+
+      const current = cart[id] || 0;
+      if (current >= item.stock) {
+        alert(`Sorry! Only ${item.stock} items left in stock.`);
+        return;
+      }
+
+      cart[id] = current + 1;
+      updateCartUI();
+      renderProducts();
+    }
+
+    // Remove from Cart
+    function removeFromCart(id) {
+      if (!cart[id]) return;
+      if (cart[id] <= 1) {
+        delete cart[id];
+      } else {
+        cart[id] -= 1;
+      }
+      updateCartUI();
+      renderProducts();
+      renderCartDrawerItems();
+    }
+
+    // Delete item completely
+    function deleteFromCart(id) {
+      delete cart[id];
+      updateCartUI();
+      renderProducts();
+      renderCartDrawerItems();
+    }
+
+    // Update Bottom Cart Bar State
+    function updateCartUI() {
+      const cartBar = document.getElementById("cartBar");
+      const badge = document.getElementById("cartCountBadge");
+      const totalDisplay = document.getElementById("cartTotalDisplay");
+
+      let totalCount = 0;
+      let totalPrice = 0;
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = inventory.find(i => i.id == id);
+        if (item) {
+          totalCount += qty;
+          totalPrice += (qty * item.price);
+        }
+      }
+
+      badge.textContent = totalCount;
+      totalDisplay.textContent = totalPrice.toFixed(2);
+
+      // Show or hide floating cart
+      if (totalCount > 0) {
+        cartBar.classList.remove("translate-y-24", "opacity-0");
+        cartBar.classList.add("translate-y-0", "opacity-100");
+      } else {
+        cartBar.classList.add("translate-y-24", "opacity-0");
+        cartBar.classList.remove("translate-y-0", "opacity-100");
+        closeCartModal();
+      }
+
+      // Update drawer total
+      const drawerTotal = document.getElementById("drawerTotal");
+      if (drawerTotal) drawerTotal.textContent = totalPrice.toFixed(2);
+    }
+
+    // Open Cart Drawer
+    function openCartModal() {
+      const modal = document.getElementById("cartModal");
+      const sheet = document.getElementById("cartSheet");
+      
+      renderCartDrawerItems();
+      modal.classList.remove("hidden");
+      setTimeout(() => {
+        modal.classList.remove("opacity-0");
+        sheet.classList.remove("translate-y-full");
+      }, 10);
+    }
+
+    // Close Cart Drawer
+    function closeCartModal() {
+      const modal = document.getElementById("cartModal");
+      const sheet = document.getElementById("cartSheet");
+
+      sheet.classList.add("translate-y-full");
+      modal.classList.add("opacity-0");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+      }, 300);
+    }
+
+    // Render Items inside Drawer
+    function renderCartDrawerItems() {
+      const list = document.getElementById("cartItemsList");
+      const itemKeys = Object.keys(cart);
+
+      if (itemKeys.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-slate-400">
+            <div class="text-4xl mb-2">🧺</div>
+            <p class="font-bold text-slate-600 text-sm">Your cart is empty!</p>
+            <p class="text-xs">Choose items from the store.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = itemKeys.map(id => {
+        const item = inventory.find(i => i.id == id);
+        if (!item) return '';
+        const qty = cart[id];
+        const lineTotal = item.price * qty;
+
+        return `
+          <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-slate-100 shadow-sm">
+            <div class="flex items-center space-x-2.5">
+              ${item.image ? `
+                <img src="${item.image}" class="w-10 h-10 object-contain rounded-lg bg-slate-50 p-1 border border-slate-100">
+              ` : `
+                <span class="text-2xl">${item.emoji || '📦'}</span>
+              `}
+              <div>
+                <h4 class="font-bold text-xs text-slate-800 leading-tight">${item.name}</h4>
+                <div class="text-[11px] text-slate-400">₱${item.price.toFixed(2)} x ${qty}</div>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+              <span class="font-extrabold text-xs text-orange-600">₱${lineTotal.toFixed(2)}</span>
+              <div class="flex items-center bg-slate-100 rounded-lg overflow-hidden">
+                <button onclick="removeFromCart(${item.id})" class="px-2 py-1 text-slate-600 hover:bg-slate-200 text-xs font-bold">-</button>
+                <span class="px-2 text-xs font-bold text-slate-800">${qty}</span>
+                <button onclick="addToCart(${item.id})" class="px-2 py-1 text-slate-600 hover:bg-slate-200 text-xs font-bold">+</button>
+              </div>
+              <button onclick="deleteFromCart(${item.id})" class="text-red-400 hover:text-red-600 p-1 text-xs">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Set Payment Method
+    function setPaymentMethod(method) {
+      if (method === 'gcash') return; // GCash temporarily disabled (Soon)
+      paymentMethod = method;
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        btn.classList.remove('border-2', 'border-orange-500', 'bg-orange-50', 'text-orange-700');
+        btn.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+      });
+
+      const activeBtn = document.getElementById(`pay-${method}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+        activeBtn.classList.add('border-2', 'border-orange-500', 'bg-orange-50', 'text-orange-700');
+      }
+    }
+
+    // Open Simple Order Confirmation Modal
+    function submitOrder() {
+      if (isSubmitting) return;
+
+      const itemKeys = Object.keys(cart);
+      if (itemKeys.length === 0) {
+        alert("Please select items to buy first!");
+        return;
+      }
+
+      let totalPrice = 0;
+      let totalQty = 0;
+      const itemSummaries = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = inventory.find(i => i.id == id);
+        if (item) {
+          totalPrice += (qty * item.price);
+          totalQty += qty;
+          itemSummaries.push(`${item.name} x${qty}`);
+        }
+      }
+
+      const payLabels = {
+        cash: '💵 Cash on Pickup',
+        gcash: '📱 GCash',
+        lista: '📝 Lista'
+      };
+
+      const modal = document.getElementById("orderConfirmModal");
+      const totalEl = document.getElementById("confirmOrderTotal");
+      const payEl = document.getElementById("confirmOrderPayment");
+      const summaryEl = document.getElementById("confirmOrderSummary");
+
+      if (totalEl) totalEl.textContent = `₱${totalPrice.toFixed(2)}`;
+      if (payEl) payEl.textContent = payLabels[paymentMethod] || paymentMethod;
+      if (summaryEl) summaryEl.textContent = `${totalQty} item(s): ${itemSummaries.join(', ')}`;
+
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeOrderConfirmModal() {
+      const modal = document.getElementById("orderConfirmModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    // Execute Submit Order via TiDB API after user confirms
+    async function executeSubmitOrder() {
+      closeOrderConfirmModal();
+      if (isSubmitting) return;
+
+      const itemKeys = Object.keys(cart);
+      if (itemKeys.length === 0) return;
+
+      let totalPrice = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const item = inventory.find(i => i.id == id);
+        if (item) totalPrice += (qty * item.price);
+      }
+
+      // Customer name identification
+      let custName = 'Guest Customer';
+      let userId = null;
+
+      if (currentUser) {
+        custName = currentUser.full_name;
+        userId = currentUser.id;
+      } else {
+        const guestInput = document.getElementById("guestCustomerName");
+        if (guestInput && guestInput.value.trim()) {
+          custName = guestInput.value.trim();
+        }
+      }
+
+      const btn = document.getElementById("checkoutBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Saving to TiDB...</span> <i class="fa-solid fa-spinner animate-spin"></i>`;
+      isSubmitting = true;
+
+      try {
+        const orderPayload = {
+          items: itemKeys.map(id => ({
+            id: parseInt(id, 10),
+            quantity: cart[id]
+          })),
+          payment_method: paymentMethod,
+          tendered_amount: totalPrice,
+          user_id: userId,
+          customer_name: custName
+        };
+
+        const res = await fetch(`${API_BASE}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderPayload)
+        });
+
+        const result = await res.json();
+        if (!result.success) {
+          alert(`Error saving order: ${result.error}`);
+          return;
+        }
+
+        // Set receipt modal data
+        document.getElementById("receiptOrderNo").textContent = result.order_no;
+        const payNames = {
+          cash: 'Cash on Pickup',
+          gcash: 'GCash Payment',
+          lista: 'Lista'
+        };
+        document.getElementById("receiptPaymentMode").textContent = payNames[paymentMethod];
+        document.getElementById("receiptTotalAmount").textContent = `₱${result.total_amount.toFixed(2)}`;
+
+        closeCartModal();
+        document.getElementById("receiptModal").classList.remove("hidden");
+
+        // Reset cart and reload inventory from TiDB
+        cart = {};
+        updateCartUI();
+        await fetchCategories();
+        await fetchProducts();
+
+      } catch (err) {
+        console.error('Order submission failed:', err);
+        alert('Network error placing order to TiDB. Please check your connection.');
+      } finally {
+        isSubmitting = false;
+        btn.disabled = false;
+        btn.innerHTML = `<span>Place Order Now</span> <i class="fa-solid fa-check"></i>`;
+      }
+    }
+
+    // Close Receipt Modal
+    function closeReceiptModal() {
+      document.getElementById("receiptModal").classList.add("hidden");
+    }
+
+    // ==========================================
+    // ADMIN CRUD & MANAGEMENT FUNCTIONS (Aling Bebang)
+    // ==========================================
+
+    function handleImageFileSelect(e, mode) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 500;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const base64Data = canvas.toDataURL('image/jpeg', 0.85);
+
+          if (mode === 'add') {
+            document.getElementById('addProdImageData').value = base64Data;
+            document.getElementById('addProdImagePreview').innerHTML = `<img src="${base64Data}" class="w-full h-full object-contain">`;
+          } else {
+            document.getElementById('editProdImageData').value = base64Data;
+            document.getElementById('editProdImagePreview').innerHTML = `<img src="${base64Data}" class="w-full h-full object-contain">`;
+          }
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openAddProductModal() {
+      const modal = document.getElementById("addProductModal");
+      
+      document.getElementById("addProdName").value = '';
+      document.getElementById("addProdCategory").value = '';
+      document.getElementById("addProdPrice").value = '';
+      document.getElementById("addProdStock").value = '20';
+      document.getElementById("addProdImageData").value = '';
+      document.getElementById("addProdImageFile").value = '';
+      document.getElementById("addProdImagePreview").innerHTML = `<i class="fa-solid fa-image text-xl"></i>`;
+      
+      modal.classList.remove("hidden");
+    }
+
+    function closeAddProductModal() {
+      document.getElementById("addProductModal").classList.add("hidden");
+    }
+
+    async function handleAddProductSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnAddProdSubmit");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Saving to TiDB...</span> <i class="fa-solid fa-spinner animate-spin"></i>`;
+      
+      const payload = {
+        category: document.getElementById("addProdCategory").value.trim(),
+        name: document.getElementById("addProdName").value.trim(),
+        price: parseFloat(document.getElementById("addProdPrice").value),
+        stock: parseInt(document.getElementById("addProdStock").value, 10),
+        unit: 'pcs',
+        image: document.getElementById("addProdImageData").value || null,
+        emoji: '📦',
+        tag: '',
+        description: ''
+      };
+      
+      try {
+        const res = await fetch(`${API_BASE}/api/products`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.success) {
+          alert(`Error adding product: ${data.error}`);
+          return;
+        }
+        closeAddProductModal();
+        await fetchCategories();
+        await fetchProducts();
+      } catch (err) {
+        console.error('Error saving product:', err);
+        alert('Failed to connect to TiDB backend.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Save Product to TiDB</span> <i class="fa-solid fa-check"></i>`;
+      }
+    }
+
+    function openEditProductModal(id) {
+      const item = inventory.find(i => i.id === id);
+      if (!item) return;
+
+      const catObj = categories.find(c => c.slug === item.category);
+
+      document.getElementById("editProdId").value = item.id;
+      document.getElementById("editProdName").value = item.name;
+      document.getElementById("editProdCategory").value = catObj ? catObj.name : item.category;
+      document.getElementById("editProdPrice").value = item.price;
+      document.getElementById("editProdStock").value = item.stock;
+      document.getElementById("editProdImageData").value = item.image || '';
+      document.getElementById("editProdImageFile").value = '';
+
+      if (item.image) {
+        document.getElementById("editProdImagePreview").innerHTML = `<img src="${item.image}" class="w-full h-full object-contain">`;
+      } else {
+        document.getElementById("editProdImagePreview").innerHTML = `<i class="fa-solid fa-image text-xl"></i>`;
+      }
+
+      document.getElementById("editProductModal").classList.remove("hidden");
+    }
+
+    function closeEditProductModal() {
+      document.getElementById("editProductModal").classList.add("hidden");
+    }
+
+    async function handleEditProductSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById("editProdId").value;
+      const btn = document.getElementById("btnEditProdSubmit");
+      btn.disabled = true;
+      btn.innerHTML = `<span>Updating TiDB...</span> <i class="fa-solid fa-spinner animate-spin"></i>`;
+
+      const payload = {
+        name: document.getElementById("editProdName").value.trim(),
+        category: document.getElementById("editProdCategory").value.trim(),
+        price: parseFloat(document.getElementById("editProdPrice").value),
+        stock: parseInt(document.getElementById("editProdStock").value, 10),
+        unit: 'pcs',
+        image: document.getElementById("editProdImageData").value || null,
+        tag: '',
+        description: ''
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/products/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.success) {
+          alert(`Error updating product: ${data.error}`);
+          return;
+        }
+        closeEditProductModal();
+        await fetchCategories();
+        await fetchProducts();
+      } catch (err) {
+        console.error('Error updating product:', err);
+        alert('Failed to update product in TiDB backend.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Update Product in TiDB</span> <i class="fa-solid fa-check"></i>`;
+      }
+    }
+
+    async function deleteProduct(id, name) {
+      if (!confirm(`Are you sure you want to remove "${name}" from the store inventory?`)) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/products/${id}`, {
+          method: 'DELETE'
+        });
+        const data = await res.json();
+        if (!data.success) {
+          alert(`Error deleting product: ${data.error}`);
+          return;
+        }
+        await fetchCategories();
+        await fetchProducts();
+      } catch (err) {
+        console.error('Error deleting product:', err);
+        alert('Failed to delete product.');
+      }
+    }
+
+    async function quickAdjustStock(id, delta) {
+      const item = inventory.find(i => i.id === id);
+      if (!item) return;
+
+      const newStock = Math.max(0, item.stock + delta);
+      if (newStock === item.stock) return;
+
+      // Optimistic update
+      item.stock = newStock;
+      renderProducts();
+
+      try {
+        await fetch(`${API_BASE}/api/products/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stock: newStock })
+        });
+      } catch (err) {
+        console.error('Error adjusting stock:', err);
+        fetchProducts(); // rollback on error
+      }
+    }
+
+    // --- ADMIN TRANSACTION LOGS ---
+    let adminLogsCache = [];
+    let adminLogsCurrentPage = 1;
+    const ADMIN_LOGS_PER_PAGE = 10;
+
+    async function openAdminLogsModal() {
+      const modal = document.getElementById("adminLogsModal");
+      const list = document.getElementById("adminLogsList");
+      const pagination = document.getElementById("adminLogsPagination");
+      modal.classList.remove("hidden");
+      if (pagination) pagination.classList.add("hidden");
+      list.innerHTML = `
+        <div class="text-center py-6 text-slate-400">
+          <div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <p>Fetching transaction logs from TiDB...</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/orders`);
+        const data = await res.json();
+        if (!data.success || !data.orders || data.orders.length === 0) {
+          adminLogsCache = [];
+          list.innerHTML = `
+            <div class="text-center py-8 text-slate-400">
+              <div class="text-3xl mb-1">📭</div>
+              <p class="font-bold text-slate-600">No transactions recorded yet.</p>
+            </div>
+          `;
+          if (pagination) pagination.classList.add("hidden");
+          return;
+        }
+
+        adminLogsCache = data.orders;
+        adminLogsCurrentPage = 1;
+        renderAdminLogs();
+      } catch (err) {
+        console.error('Error fetching logs:', err);
+        list.innerHTML = `<div class="text-center text-red-500 py-4">Failed to fetch logs from TiDB.</div>`;
+        if (pagination) pagination.classList.add("hidden");
+      }
+    }
+
+    function renderAdminLogs() {
+      const list = document.getElementById("adminLogsList");
+      const pagination = document.getElementById("adminLogsPagination");
+      const prevBtn = document.getElementById("adminLogsPrevBtn");
+      const nextBtn = document.getElementById("adminLogsNextBtn");
+      const indicator = document.getElementById("adminLogsPageIndicator");
+
+      if (!list) return;
+
+      const totalItems = adminLogsCache.length;
+      const totalPages = Math.ceil(totalItems / ADMIN_LOGS_PER_PAGE) || 1;
+      if (adminLogsCurrentPage > totalPages) adminLogsCurrentPage = totalPages;
+      if (adminLogsCurrentPage < 1) adminLogsCurrentPage = 1;
+
+      const start = (adminLogsCurrentPage - 1) * ADMIN_LOGS_PER_PAGE;
+      const pageOrders = adminLogsCache.slice(start, start + ADMIN_LOGS_PER_PAGE);
+
+      list.innerHTML = pageOrders.map(o => {
+        const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-US', {
+          month: 'numeric', day: 'numeric', year: 'numeric',
+          hour: 'numeric', minute: '2-digit', hour12: true
+        }) : '';
+        const itemsSummary = (o.items && o.items.length > 0)
+          ? o.items.map(i => `${i.product_name} x${i.quantity}`).join(', ')
+          : 'No item details';
+
+        const isUnpaid = o.payment_method === 'lista' && (o.status === 'unpaid' || o.status === 'confirmed');
+
+        return `
+          <div class="bg-white hover:bg-slate-50 p-2.5 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-3 transition">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-black text-xs text-orange-600 font-mono tracking-tight">${o.order_no}</span>
+                <span class="text-[10px] text-slate-400">• ${dateStr}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-800 truncate mt-0.5">
+                ${o.customer_name || 'Guest'}
+              </div>
+              <div class="text-[10px] text-slate-500 truncate mt-0.5">
+                ${itemsSummary}
+              </div>
+            </div>
+
+            <div class="text-right shrink-0 flex flex-col items-end justify-center">
+              <div class="font-black text-sm text-slate-900">₱${Number(o.total_amount).toFixed(2)}</div>
+              <span class="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full mt-1 ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+                ${isUnpaid ? 'Utang (Unpaid)' : (o.payment_method === 'lista' ? 'Utang (Settled)' : o.payment_method.toUpperCase())}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (pagination) {
+        pagination.classList.remove("hidden");
+        if (indicator) indicator.textContent = `Page ${adminLogsCurrentPage} of ${totalPages} (${totalItems} total)`;
+        if (prevBtn) prevBtn.disabled = adminLogsCurrentPage <= 1;
+        if (nextBtn) nextBtn.disabled = adminLogsCurrentPage >= totalPages;
+      }
+    }
+
+    function changeAdminLogsPage(delta) {
+      const totalPages = Math.ceil(adminLogsCache.length / ADMIN_LOGS_PER_PAGE) || 1;
+      const targetPage = adminLogsCurrentPage + delta;
+      if (targetPage >= 1 && targetPage <= totalPages) {
+        adminLogsCurrentPage = targetPage;
+        renderAdminLogs();
+        const list = document.getElementById("adminLogsList");
+        if (list) list.scrollTop = 0;
+      }
+    }
+
+    function closeAdminLogsModal() {
+      document.getElementById("adminLogsModal").classList.add("hidden");
+    }
+
+    // --- ADMIN USERS & UTANG LIST ---
+    async function openAdminUsersModal() {
+      const modal = document.getElementById("adminUsersModal");
+      const list = document.getElementById("adminUsersList");
+      modal.classList.remove("hidden");
+      list.innerHTML = `
+        <div class="text-center py-6 text-slate-400">
+          <div class="w-6 h-6 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <p>Loading registered customers...</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/users`);
+        const data = await res.json();
+        if (!data.success || !data.users || data.users.length === 0) {
+          list.innerHTML = `
+            <div class="text-center py-8 text-slate-400">
+              <div class="text-3xl mb-1">👥</div>
+              <p class="font-bold text-slate-600">No registered customers yet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = data.users.map(u => {
+          const hasDebt = u.total_debt > 0;
+          const escapedName = (u.full_name || u.username).replace(/'/g, "\\'");
+          const escapedUser = u.username.replace(/'/g, "\\'");
+
+          return `
+            <div onclick="openUserDebtModal(${u.id}, '${escapedName}', '${escapedUser}')" class="bg-slate-50 hover:bg-orange-50/60 active:scale-98 p-3 rounded-2xl border border-slate-200/80 cursor-pointer transition flex items-center justify-between shadow-sm">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-9 h-9 rounded-xl ${hasDebt ? 'bg-red-100 text-red-600' : 'bg-slate-200 text-slate-600'} flex items-center justify-center font-bold text-xs shrink-0">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-xs text-slate-800 leading-tight">${u.full_name || u.username}</h4>
+                  <div class="text-[10px] text-slate-400">@${u.username} • ${u.total_orders || 0} orders</div>
+                </div>
+              </div>
+
+              <div class="text-right">
+                ${hasDebt ? `
+                  <span class="bg-red-500 text-white font-extrabold text-[11px] px-2 py-0.5 rounded-full inline-block shadow-sm">
+                    ₱${u.total_debt.toFixed(2)} Utang
+                  </span>
+                  <div class="text-[9px] text-red-600 font-bold mt-0.5">Click to view utang &rarr;</div>
+                ` : `
+                  <span class="bg-emerald-100 text-emerald-800 font-bold text-[10px] px-2 py-0.5 rounded-full inline-block">
+                    No Utang
+                  </span>
+                  <div class="text-[9px] text-slate-400 mt-0.5">Click for details &rarr;</div>
+                `}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Error fetching users:', err);
+        list.innerHTML = `<div class="text-center text-red-500 py-4">Failed to fetch users from TiDB.</div>`;
+      }
+    }
+
+    function closeAdminUsersModal() {
+      document.getElementById("adminUsersModal").classList.add("hidden");
+    }
+
+    // --- USER DEBT DETAILS MODAL ---
+    let activeDebtUserId = null;
+
+    async function openUserDebtModal(userId, fullName, username) {
+      activeDebtUserId = userId;
+      const modal = document.getElementById("userDebtDetailModal");
+      const list = document.getElementById("userDebtOrdersList");
+      const nameEl = document.getElementById("userDebtCustomerName");
+      const userEl = document.getElementById("userDebtUsername");
+      const totalEl = document.getElementById("userDebtTotalAmount");
+      const btnSettleAll = document.getElementById("btnSettleAllDebts");
+
+      nameEl.textContent = fullName;
+      userEl.textContent = `@${username}`;
+      totalEl.textContent = 'Loading...';
+      btnSettleAll.classList.add("hidden");
+
+      modal.classList.remove("hidden");
+      list.innerHTML = `
+        <div class="text-center py-6 text-slate-400">
+          <div class="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+          <p>Fetching utang transactions...</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/users/${userId}/debts`);
+        const data = await res.json();
+        if (!data.success) {
+          list.innerHTML = `<div class="text-center text-red-500 py-4">${data.error}</div>`;
+          return;
+        }
+
+        totalEl.textContent = `₱${Number(data.total_unpaid).toFixed(2)}`;
+
+        if (data.total_unpaid > 0) {
+          btnSettleAll.classList.remove("hidden");
+        } else {
+          btnSettleAll.classList.add("hidden");
+        }
+
+        if (!data.orders || data.orders.length === 0) {
+          list.innerHTML = `
+            <div class="text-center py-6 text-slate-400">
+              <div class="text-2xl mb-1">🎉</div>
+              <p class="font-bold text-slate-600">Customer has zero outstanding utang!</p>
+              <p class="text-[10px]">No utang transactions recorded.</p>
+            </div>
+          `;
+          return;
+        }
+
+        list.innerHTML = data.orders.map(o => {
+          const isUnpaid = o.status === 'unpaid' || o.status === 'confirmed';
+          const dateStr = o.created_at ? new Date(o.created_at).toLocaleString('en-US', {
+            month: 'numeric', day: 'numeric', year: 'numeric',
+            hour: 'numeric', minute: '2-digit', hour12: true
+          }) : '';
+          const itemsSummary = (o.items && o.items.length > 0)
+            ? o.items.map(i => `${i.product_name} x${i.quantity}`).join(', ')
+            : 'No items';
+
+          return `
+            <div class="bg-white p-2.5 rounded-xl border ${isUnpaid ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm flex items-center justify-between gap-2.5 transition">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-black text-xs text-orange-600 font-mono tracking-tight">${o.order_no}</span>
+                  <span class="text-[10px] text-slate-400">• ${dateStr}</span>
+                </div>
+                <div class="text-[11px] text-slate-600 font-medium truncate mt-0.5">
+                  ${itemsSummary}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="text-right">
+                  <div class="font-black text-xs text-slate-900">₱${Number(o.total_amount).toFixed(2)}</div>
+                  <span class="text-[9px] uppercase font-bold px-1.5 py-0.2 rounded-full ${isUnpaid ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-800'}">
+                    ${isUnpaid ? 'Unpaid' : 'Settled'}
+                  </span>
+                </div>
+                ${isUnpaid ? `
+                  <button onclick="settleSingleOrder(${o.id}, ${userId})" title="Mark as Paid" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2 py-1.5 rounded-lg text-[10px] active:scale-95 transition shadow-sm flex items-center gap-1">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Paid</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        console.error('Error fetching user debt details:', err);
+        list.innerHTML = `<div class="text-center text-red-500 py-4">Failed to load utang details.</div>`;
+      }
+    }
+
+    function closeUserDebtModal() {
+      document.getElementById("userDebtDetailModal").classList.add("hidden");
+      activeDebtUserId = null;
+    }
+
+    async function settleSingleOrder(orderId, userId) {
+      if (!confirm('Mark this utang order as paid?')) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/orders/${orderId}/settle`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          const user = document.getElementById("userDebtCustomerName").textContent;
+          const uname = document.getElementById("userDebtUsername").textContent.replace('@', '');
+          await openUserDebtModal(userId, user, uname);
+          await openAdminUsersModal();
+        } else {
+          alert('Error: ' + data.error);
+        }
+      } catch (err) {
+        console.error('Error settling order:', err);
+        alert('Network error settling utang.');
+      }
+    }
+
+    async function settleAllUserDebts() {
+      if (!activeDebtUserId) return;
+      const custName = document.getElementById("userDebtCustomerName").textContent;
+      if (!confirm(`Settle all unpaid utang for ${custName}?`)) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/users/${activeDebtUserId}/settle-all`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          const uname = document.getElementById("userDebtUsername").textContent.replace('@', '');
+          await openUserDebtModal(activeDebtUserId, custName, uname);
+          await openAdminUsersModal();
+        } else {
+          alert('Error: ' + data.error);
+        }
+      } catch (err) {
+        console.error('Error settling all debts:', err);
+        alert('Network error settling utang.');
+      }
+    }
+  </script>
+</body>
+</html>
